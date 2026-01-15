@@ -1,0 +1,44 @@
+{
+  "params_list": [
+    {
+      "save_name": "裁剪边框(5) → X剪切(-0.3)  (95%) - 01-15 03:03",
+      "method_name": "裁剪边框(5) → X剪切(-0.3) → 伽马(2.0) → 缩放(1.25x)",
+      "method_info": {
+        "score": 0.9510526315789474,
+        "score_percent": "95.1%",
+        "is_chain": true,
+        "method_chain": [
+          [
+            "裁剪边框(5)",
+            {
+              "pixels": 5
+            }
+          ],
+          [
+            "X剪切(-0.3)",
+            {
+              "shear": -0.3
+            }
+          ],
+          [
+            "伽马(2.0)",
+            {
+              "gamma": 2.0
+            }
+          ],
+          [
+            "缩放(1.25x)",
+            {
+              "scale": 1.25
+            }
+          ]
+        ],
+        "ocr_charset": "1234657980*-+/",
+        "ocr_length": "3",
+        "api_token": "vx3A2wEu"
+      },
+      "created_at": "2026-01-15T03:03:06.108545"
+    }
+  ],
+  "current_index": 0
+}

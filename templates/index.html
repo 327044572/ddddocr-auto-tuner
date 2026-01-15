@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>验证码识别API - 使用文档</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .section {
+            margin-bottom: 50px;
+        }
+        
+        .section h2 {
+            color: #667eea;
+            font-size: 28px;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .info-box {
+            background: #f7f9fc;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .api-endpoint {
+            background: #2d3748;
+            color: #48bb78;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+        
+        .method {
+            display: inline-block;
+            background: #48bb78;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 3px;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        
+        .param-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .param-table th {
+            background: #667eea;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+        }
+        
+        .param-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .param-table tr:hover {
+            background: #f7f9fc;
+        }
+        
+        .required {
+            color: #fc8181;
+            font-weight: bold;
+        }
+        
+        .optional {
+            color: #68d391;
+            font-weight: bold;
+        }
+        
+        .strategy-section {
+            background: #f7f9fc;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .strategy-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .strategy-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .strategy-table th {
+            background: #667eea;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+        }
+        
+        .strategy-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .strategy-table tr:hover {
+            background: #f7f9fc;
+        }
+        
+        .tag {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 3px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .tag-chain {
+            background: #48bb78;
+            color: white;
+        }
+        
+        .tag-single {
+            background: #ed8936;
+            color: white;
+        }
+        
+        .score {
+            color: #48bb78;
+            font-weight: bold;
+        }
+        
+        .no-strategies {
+            background: #fffaf0;
+            border-left: 4px solid #ed8936;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            text-align: center;
+        }
+        
+        .api-url {
+            background: #2d3748;
+            color: #f6ad55;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+        
+        .test-area {
+            background: #f7f9fc;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #2d3748;
+        }
+        
+        .form-group select,
+        .form-group input[type="text"],
+        .form-group input[type="file"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group select:focus,
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .result-box {
+            margin-top: 20px;
+            padding: 20px;
+            background: #2d3748;
+            color: white;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            display: none;
+        }
+        
+        .result-box.success {
+            border-left: 4px solid #48bb78;
+        }
+        
+        .result-box.error {
+            border-left: 4px solid #fc8181;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>验证码识别API</h1>
+            <p>使用最佳策略自动识别验证码 | 基于ddddocr</p>
+            <p style="margin-top: 15px; font-size: 16px;">QQ群: 330876095 | 网址: 58api.com</p>
+        </div>
+        
+        <div class="content">
+            <!-- 当前可用策略 -->
+            <div class="section">
+                <h2>📊 当前可用策略</h2>
+                
+                <div class="strategy-section">
+                    <div class="strategy-header">
+                        <div>
+                            <strong>共 {{ total_strategies }} 个策略可用</strong>
+                        </div>
+                        <button class="btn" onclick="refreshStrategies()">🔄 刷新策略列表</button>
+                    </div>
+                    
+                    {% if strategies|length > 0 %}
+                    <table class="strategy-table">
+                        <thead>
+                            <tr>
+                                <th>策略名称</th>
+                                <th>API地址</th>
+                                <th>处理方法</th>
+                                <th>类型</th>
+                                <th>匹配率</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for strategy in strategies %}
+                            <tr>
+                                <td><strong>{{ strategy.name }}</strong></td>
+                                <td class="api-url">{{ strategy.api_url }}</td>
+                                <td>{{ strategy.method }}</td>
+                                <td>
+                                    {% if strategy.is_chain %}
+                                    <span class="tag tag-chain">链式</span>
+                                    {% else %}
+                                    <span class="tag tag-single">单方法</span>
+                                    {% endif %}
+                                </td>
+                                <td><span class="score">{{ strategy.score }}</span></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                    {% else %}
+                    <div class="no-strategies">
+                        <strong>⚠ 暂无可用策略</strong><br><br>
+                        请按以下步骤添加策略：<br>
+                        1. 打开 <code>main.py</code> 主程序<br>
+                        2. 上传验证码图片并输入正确答案<br>
+                        3. 运行暴力测试<br>
+                        4. 点击"保存最佳参数"按钮<br>
+                        5. 然后点击上方"🔄 刷新策略列表"按钮
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <!-- API接口说明 -->
+            <div class="section">
+                <h2>🔌 API接口说明</h2>
+
+                <div class="info-box">
+                    <strong>重要提示：</strong> 使用每个策略的专用API地址，无需传递strategy_name参数
+                </div>
+
+                <h3>使用策略专用地址（推荐）</h3>
+                <div class="api-endpoint">
+                    <span class="method">POST</span> /api/recognize/{token}
+                </div>
+
+                <div class="info-box">
+                    <strong>请求参数：</strong>
+                </div>
+
+                <table class="param-table">
+                    <thead>
+                        <tr>
+                            <th>参数名</th>
+                            <th>类型</th>
+                            <th>必填</th>
+                            <th>说明</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>image_base64</code></td>
+                            <td>string</td>
+                            <td><span class="required">必填</span></td>
+                            <td>图片的base64编码字符串（字符集和长度已由策略预设）</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="info-box">
+                    <strong>返回示例：</strong>
+                </div>
+
+                <div class="api-endpoint">
+{
+  "success": true,
+  "result": "ABCD",
+  "strategy_used": "策略名称",
+  "message": "识别成功"
+}
+                </div>
+
+                <div class="info-box" style="background: #fff5f5; border-left-color: #fc8181;">
+                    <strong>错误示例：</strong> 不要传递 strategy_name 参数<br>
+                    <code style="background: #2d3748; padding: 5px; display: block; margin-top: 5px;">
+{"image_base64": "...", "strategy_name": "...", ...}
+                    </code>
+                    <br>
+                    <strong>正确示例：</strong> 只传递 image_base64<br>
+                    <code style="background: #2d3748; padding: 5px; display: block; margin-top: 5px;">
+{"image_base64": "..."}
+                    </code>
+                </div>
+            </div>
+            
+            <!-- 在线测试 -->
+            {% if strategies|length > 0 %}
+            <div class="section">
+                <h2>🧪 在线测试</h2>
+                
+                <div class="test-area">
+                    <div class="form-group">
+                        <label>选择策略：</label>
+                        <select id="strategy-select">
+                            {% for strategy in strategies %}
+                            <option value="{{ strategy.name }}">{{ strategy.name }} ({{ strategy.score }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>该策略的专用API地址：</label>
+                        <input type="text" id="api-url" readonly style="background: #f0f0f0; cursor: pointer;" onclick="this.select()" value="">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>上传图片：</label>
+                        <input type="file" id="captcha-file" accept="image/*">
+                    </div>
+
+                    <button class="btn" onclick="testRecognize()">开始识别</button>
+                    
+                    <div id="result" class="result-box"></div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    
+    <script>
+        const strategiesData = {
+            {% for strategy in strategies %}
+            "{{ strategy.name }}": "{{ strategy.api_url }}",
+            {% endfor %}
+        };
+        
+        function refreshStrategies() {
+            location.reload();
+        }
+
+        function updateApiUrl() {
+            const strategySelect = document.getElementById('strategy-select');
+            const apiUrlInput = document.getElementById('api-url');
+            const selectedStrategy = strategySelect.value;
+            if (strategiesData[selectedStrategy]) {
+                apiUrlInput.value = strategiesData[selectedStrategy];
+            }
+        }
+        
+        // 页面加载时更新API地址
+        document.addEventListener('DOMContentLoaded', function() {
+            const strategySelect = document.getElementById('strategy-select');
+            if (strategySelect) {
+                strategySelect.addEventListener('change', updateApiUrl);
+                updateApiUrl();
+            }
+        });
+        
+        function fileToBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    const base64 = reader.result.split(',')[1];
+                    resolve(base64);
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+        
+        async function testRecognize() {
+            const fileInput = document.getElementById('captcha-file');
+            const resultBox = document.getElementById('result');
+            const apiUrlInput = document.getElementById('api-url');
+
+            if (!fileInput.files[0]) {
+                alert('请先选择图片');
+                return;
+            }
+
+            if (!apiUrlInput.value) {
+                alert('请选择策略');
+                return;
+            }
+
+            try {
+                resultBox.style.display = 'block';
+                resultBox.className = 'result-box';
+                resultBox.innerHTML = '识别中...';
+
+                const imageBase64 = await fileToBase64(fileInput.files[0]);
+
+                const response = await fetch(apiUrlInput.value, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        image_base64: imageBase64
+                    })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    resultBox.className = 'result-box success';
+                    resultBox.innerHTML = `
+                        <strong>识别成功</strong><br><br>
+                        <strong>策略：</strong> ${result.strategy_used}<br>
+                        <strong>识别结果：</strong> ${result.result}<br>
+                        <strong>消息：</strong> ${result.message}
+                    `;
+                } else {
+                    resultBox.className = 'result-box error';
+                    resultBox.innerHTML = `
+                        <strong>识别失败</strong><br><br>
+                        <strong>消息：</strong> ${result.message}
+                    `;
+                }
+            } catch (error) {
+                resultBox.className = 'result-box error';
+                resultBox.innerHTML = `<strong>请求失败</strong><br><br>${error.message}`;
+            }
+        }
+    </script>
+</body>
+</html>
